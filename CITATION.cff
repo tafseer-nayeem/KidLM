@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the EMNLP 2024 paper when using KidLM."
+title: KidLM
+type: software
+authors:
+  - family-names: Nayeem
+    given-names: Mir Tafseer
+  - family-names: Rafiei
+    given-names: Davood
+repository-code: https://github.com/tafseer-nayeem/KidLM
+url: https://tafseer-nayeem.github.io/KidLM/
+license: Apache-2.0
+preferred-citation:
+  type: conference-paper
+  title: "KidLM: Advancing Language Models for Children – Early Insights and Future Directions"
+  authors:
+    - family-names: Nayeem
+      given-names: Mir Tafseer
+    - family-names: Rafiei
+      given-names: Davood
+  collection-title: Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing
+  year: 2024
+  doi: 10.18653/v1/2024.emnlp-main.277
+  url: https://aclanthology.org/2024.emnlp-main.277/
