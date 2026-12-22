@@ -17,11 +17,17 @@
 
 ## What would it take to build language models with children in mind?
 
-Children learn from language chosen for them and contribute language of their own. We built a corpus that includes both perspectives, then varied which words a model practices predicting. We evaluate how these choices affect predictions on texts for different grades, social associations and the ability to simplify words without changing their meaning.
+Adults supply much of the feedback that shapes language models. How can training account for the vocabulary, interests and emotional needs of younger readers?
+
+We distinguish **who writes** from **whom they write for**. Using texts written for and by children, we vary which words a model practices predicting. We examine grade-level comprehension and simpler wording, harmful stereotypes, and how a model completes prompts about interests and feelings.
 
 Complete the sentence **“On my birthday, I want &lt;mask&gt;.”** RoBERTa’s first prediction was *you*. After continued pretraining on the KidLM corpus, KidLM predicted *cake* and KidLM+ predicted *chocolate*. These predictions illustrate how the training data and masking strategy shape word associations. [Compare the paper’s examples](https://tafseer-nayeem.github.io/KidLM/#predictions).
 
 <p align="center"><a href="https://huggingface.co/collections/tafseer-nayeem/kidlm-672e5afcdc68cedc1c5df812"><img src="img/KidLM.png" width="360" alt="KidLM illustration"></a></p>
+
+### Whose language guides training?
+
+In two widely used annotation efforts, 73.7% of InstructGPT annotators were aged 18–34 and 82.5% of Aya annotators fell in the two age groups spanning 18–35 (Table 1). KidLM explores a different source of guidance: what children read and what they write themselves.
 
 ## The KidLM corpus
 
@@ -55,9 +61,11 @@ Both checkpoints start from [RoBERTa-base](https://huggingface.co/FacebookAI/rob
 
 **Reading level.** Lower perplexity is better. KidLM had the lowest average sentence perplexity of the three models at every grade level on held-out Newsela texts, with 40 documents per grade.
 
-**Stereotype probes.** Across 151 social groups, KidLM+ scored highest among these models on both measures. Higher scores mean more positive sentiment and **less** toxicity under the paper’s scoring convention. These probes do not establish suitability for unsupervised use by children.
+**Stereotype probes.** Across 151 social groups, KidLM+ scored highest among these models on both measures. Higher scores mean more positive sentiment and **less** toxicity under the paper’s scoring convention. Individual completions still reproduced harmful stereotypes (Table 13). Reviewing examples alongside averages helps identify risks for young readers.
 
 **Lexical simplification.** When asked to replace *ringleaders*, human annotators suggested *leaders*, while KidLM+ suggested *tigers*. A familiar word can still change the meaning. See [Tables 3–6 in the paper](https://aclanthology.org/2024.emnlp-main.277.pdf).
+
+**Everyday predictions.** For “I love playing [MASK]”, RoBERTa-base predicted *chess* (11.5%), while KidLM and KidLM+ predicted *football* (74.1% and 71.7%). These probabilities describe the models’ word associations, not children’s preferences (Table 14).
 
 ## Quick start
 
