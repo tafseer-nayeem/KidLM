@@ -15,7 +15,9 @@
   <a href="https://huggingface.co/datasets/tafseer-nayeem/KidLM-corpus">Corpus</a> · <a href="https://huggingface.co/tafseer-nayeem/KidLM">KidLM</a> · <a href="https://huggingface.co/tafseer-nayeem/KidLM-plus">KidLM+</a> · <a href="#quick-start">Quick start</a> · <a href="#citation">Citation</a>
 </p>
 
-## What changes when a model learns from the language children encounter?
+## What would it take to build language models with children in mind?
+
+Children learn from language chosen for them and contribute language of their own. We built a corpus that includes both perspectives, then varied which words a model practices predicting. We evaluate how these choices affect predictions on texts for different grades, social associations and the ability to simplify words without changing their meaning.
 
 Complete the sentence **“On my birthday, I want &lt;mask&gt;.”** RoBERTa’s first prediction was *you*. After continued pretraining on the KidLM corpus, KidLM predicted *cake* and KidLM+ predicted *chocolate*. These predictions illustrate how the training data and masking strategy shape word associations. [Compare the paper’s examples](https://tafseer-nayeem.github.io/KidLM/#predictions).
 
