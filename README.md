@@ -19,7 +19,7 @@
 
 Adults supply much of the feedback that shapes language models. How can training account for the vocabulary, interests and emotional needs of younger readers?
 
-We distinguish **who writes** from **whom they write for**. Using texts written for and by children, we vary which words a model practices predicting. We examine grade-level comprehension and simpler wording, harmful stereotypes, and how a model completes prompts about interests and feelings.
+We study two design choices for a specific audience. The **KidLM corpus** distinguishes who writes a text from whom it is written for. **Stratified Masking** changes which words a model practices predicting. We examine grade-level prediction, simplification, stereotypes and completions about children’s interests and feelings.
 
 Complete the sentence **“On my birthday, I want &lt;mask&gt;.”** RoBERTa’s first prediction was *you*. After continued pretraining on the KidLM corpus, KidLM predicted *cake* and KidLM+ predicted *chocolate*. These predictions illustrate how the training data and masking strategy shape word associations. [Compare the paper’s examples](https://tafseer-nayeem.github.io/KidLM/#predictions).
 
